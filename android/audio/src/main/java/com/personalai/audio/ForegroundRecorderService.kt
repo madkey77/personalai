@@ -15,6 +15,7 @@ import androidx.core.app.NotificationCompat
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlin.coroutines.coroutineContext
 import timber.log.Timber
 import javax.inject.Inject
 
@@ -191,7 +192,7 @@ class ForegroundRecorderService : Service() {
         val startTime = System.currentTimeMillis()
 
         try {
-            while (isActive && _isRecording.value) {
+            while (coroutineContext.isActive && _isRecording.value) {
                 val bytesRead = audioRecord?.read(audioBuffer, 0, bufferSize) ?: 0
 
                 if (bytesRead > 0) {

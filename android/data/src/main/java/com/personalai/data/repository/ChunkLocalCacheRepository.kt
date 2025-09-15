@@ -3,6 +3,7 @@ package com.personalai.data.repository
 import com.personalai.data.local.dao.ChunkLocalCacheDao
 import com.personalai.data.local.model.ChunkLocalCacheEntity
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -42,7 +43,7 @@ class ChunkLocalCacheRepository @Inject constructor(
         chunkLocalCacheDao.deleteChunksBySessionId(sessionId)
     }
 
-    suspend fun getChunksInTimeRange(sessionId: String, startTime: Long, endTime: Long): List<ChunkLocalCacheEntity> {
-        return chunkLocalCacheDao.getChunksInTimeRange(sessionId, startTime, endTime)
+    suspend fun getChunksInTimeRange(startTime: Long, endTime: Long): List<ChunkLocalCacheEntity> {
+        return chunkLocalCacheDao.getChunksInTimeRange(startTime.toInt(), endTime.toInt()).first()
     }
 }

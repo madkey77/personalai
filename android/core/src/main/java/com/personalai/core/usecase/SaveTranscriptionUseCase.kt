@@ -24,10 +24,8 @@ class SaveTranscriptionUseCase @Inject constructor(
                 id = transcriptionId,
                 sessionId = sessionId,
                 text = text,
-                startTime = startTime,
-                endTime = endTime,
-                confidence = confidence,
-                language = language,
+                timestamps = "[]", // Empty JSON array as default
+                speakerInfo = "[]", // Empty JSON array as default
                 createdAt = currentTime,
                 updatedAt = currentTime
             )

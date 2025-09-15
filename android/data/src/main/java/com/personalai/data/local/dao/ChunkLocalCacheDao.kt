@@ -39,4 +39,10 @@ interface ChunkLocalCacheDao {
 
     @Query("DELETE FROM chunk_local_cache")
     suspend fun deleteAllChunks()
+
+    @Query("SELECT * FROM chunk_local_cache WHERE sessionId = :sessionId ORDER BY startTime ASC")
+    fun getChunksBySessionId(sessionId: String): Flow<List<ChunkLocalCacheEntity>>
+
+    @Query("DELETE FROM chunk_local_cache WHERE sessionId = :sessionId")
+    suspend fun deleteChunksBySessionId(sessionId: String)
 }

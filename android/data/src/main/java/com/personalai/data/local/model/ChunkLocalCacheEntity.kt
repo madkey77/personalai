@@ -7,6 +7,7 @@ import androidx.room.PrimaryKey
 data class ChunkLocalCacheEntity(
     @PrimaryKey
     val id: String,
+    val sessionId: String,
     val audioPath: String,
     val startTime: Int,
     val endTime: Int,

@@ -50,7 +50,7 @@ class SyncJobRepository @Inject constructor(
         syncJobDao.markSyncJobAsCompleted(id, completedAt)
     }
 
-    suspend fun markSyncJobAsFailed(id: String, failedAt: Long, errorMessage: String) {
-        syncJobDao.markSyncJobAsFailed(id, failedAt, errorMessage)
+    suspend fun markSyncJobAsFailed(id: String, failedAt: Long) {
+        syncJobDao.markSyncJobAsFailed(id, failedAt)
     }
 }

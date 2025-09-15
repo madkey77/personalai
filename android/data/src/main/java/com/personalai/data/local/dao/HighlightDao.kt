@@ -30,4 +30,10 @@ interface HighlightDao {
 
     @Query("DELETE FROM highlights WHERE sessionId = :sessionId")
     suspend fun deleteHighlightsBySessionId(sessionId: String)
+
+    @Query("SELECT * FROM highlights WHERE category = :category ORDER BY createdAt DESC")
+    fun getHighlightsByCategory(category: String): Flow<List<HighlightEntity>>
+
+    @Query("SELECT * FROM highlights WHERE text LIKE '%' || :query || '%' ORDER BY createdAt DESC")
+    fun searchHighlights(query: String): Flow<List<HighlightEntity>>
 }

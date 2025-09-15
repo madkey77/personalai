@@ -1,5 +1,7 @@
 package com.personalai.stt
 
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.asSharedFlow
@@ -140,39 +142,41 @@ class SttPipeline @Inject constructor(
         endTime: Long
     ): TranscriptionResult {
         // Process with both engines in parallel and choose the best result
-        try {
-            val localDeferred = kotlinx.coroutines.async { localSttEngine.transcribe(audioData) }
-            val cloudDeferred = kotlinx.coroutines.async { cloudSttEngine.transcribe(audioData) }
+        return try {
+            coroutineScope {
+                val localDeferred = async { localSttEngine.transcribe(audioData) }
+                val cloudDeferred = async { cloudSttEngine.transcribe(audioData) }
 
-            val localResult = localDeferred.await()
-            val cloudResult = cloudDeferred.await()
+                val localResult = localDeferred.await()
+                val cloudResult = cloudDeferred.await()
 
-            // Choose the best result based on confidence and success
-            val bestResult = when {
-                cloudResult.isSuccess && localResult.isSuccess -> {
-                    if (cloudResult.confidence >= localResult.confidence) cloudResult to SttEngine.CLOUD
-                    else localResult to SttEngine.LOCAL
+                // Choose the best result based on confidence and success
+                val bestResult = when {
+                    cloudResult.isSuccess && localResult.isSuccess -> {
+                        if (cloudResult.confidence >= localResult.confidence) cloudResult to SttEngine.CLOUD
+                        else localResult to SttEngine.LOCAL
+                    }
+                    cloudResult.isSuccess -> cloudResult to SttEngine.CLOUD
+                    localResult.isSuccess -> localResult to SttEngine.LOCAL
+                    else -> localResult to SttEngine.LOCAL // Return local even if failed
                 }
-                cloudResult.isSuccess -> cloudResult to SttEngine.CLOUD
-                localResult.isSuccess -> localResult to SttEngine.LOCAL
-                else -> localResult to SttEngine.LOCAL // Return local even if failed
+
+                val result = TranscriptionResult.success(
+                    sessionId = sessionId,
+                    startTime = startTime,
+                    endTime = endTime,
+                    text = bestResult.first.text,
+                    confidence = bestResult.first.confidence,
+                    engine = bestResult.second,
+                    language = bestResult.first.language
+                )
+
+                _transcriptionResults.emit(result)
+                result
             }
-
-            val result = TranscriptionResult.success(
-                sessionId = sessionId,
-                startTime = startTime,
-                endTime = endTime,
-                text = bestResult.first.text,
-                confidence = bestResult.first.confidence,
-                engine = bestResult.second,
-                language = bestResult.first.language
-            )
-
-            _transcriptionResults.emit(result)
-            return result
         } catch (e: Exception) {
             Timber.e(e, "Error in hybrid STT processing")
-            return TranscriptionResult.error(
+            TranscriptionResult.error(
                 sessionId = sessionId,
                 startTime = startTime,
                 endTime = endTime,

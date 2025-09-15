@@ -22,6 +22,8 @@ data class HighlightEntity(
     val startTime: Int,
     val endTime: Int,
     val note: String,
+    val category: String,
+    val text: String,
     val createdAt: Long,
     val updatedAt: Long
 )

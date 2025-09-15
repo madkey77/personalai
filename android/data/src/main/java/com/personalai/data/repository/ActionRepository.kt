@@ -22,7 +22,7 @@ class ActionRepository @Inject constructor(
         return actionDao.getActionsByStatus(status)
     }
 
-    fun getActionsByPriority(priority: String): Flow<List<ActionEntity>> {
+    fun getActionsByPriority(priority: Int): Flow<List<ActionEntity>> {
         return actionDao.getActionsByPriority(priority)
     }
 

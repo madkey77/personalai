@@ -3,6 +3,7 @@ package com.personalai.data.repository
 import com.personalai.data.local.dao.TranscriptionDao
 import com.personalai.data.local.model.TranscriptionEntity
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -43,6 +44,6 @@ class TranscriptionRepository @Inject constructor(
     }
 
     suspend fun searchTranscriptions(query: String): List<TranscriptionEntity> {
-        return transcriptionDao.searchTranscriptions("%$query%")
+        return transcriptionDao.searchTranscriptions(query).first()
     }
 }

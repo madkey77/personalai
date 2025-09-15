@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir:*)",
+      "Bash(./gradlew:*)",
+      "Bash(chmod:*)",
+      "Bash(./run_backend.sh)",
+      "Bash(java:*)",
+      "Bash(timeout:*)",
+      "Read(//home/madkey77/Android/**)",
+      "Read(//home/**)",
+      "Bash(wget:*)",
+      "Bash(unzip:*)",
+      "Bash(export ANDROID_SDK_ROOT=/home/madkey77/Android/Sdk)",
+      "Bash(/home/madkey77/Android/Sdk/cmdline-tools/latest/bin/sdkmanager:*)",
+      "Bash(find:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

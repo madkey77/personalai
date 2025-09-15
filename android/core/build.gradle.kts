@@ -5,7 +5,7 @@ plugins {
 
 android {
     namespace = "com.personalai.core"
-    compileSdk = 33
+    compileSdk = 34
 
     defaultConfig {
         minSdk = 24
@@ -21,5 +21,9 @@ android {
 }
 
 dependencies {
-    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.7.3")
+    implementation(project(":data"))
+
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2")
+    implementation("com.jakewharton.timber:timber:5.0.1")
+    implementation("javax.inject:javax.inject:1")
 }

@@ -33,4 +33,10 @@ interface SyncJobDao {
 
     @Query("DELETE FROM sync_jobs WHERE status = 'success' AND createdAt < :cutoffTime")
     suspend fun deleteCompletedSyncJobsOlderThan(cutoffTime: Long)
+
+    @Query("UPDATE sync_jobs SET status = 'completed', updatedAt = :timestamp WHERE id = :id")
+    suspend fun markSyncJobAsCompleted(id: String, timestamp: Long = System.currentTimeMillis())
+
+    @Query("UPDATE sync_jobs SET status = 'failed', updatedAt = :timestamp WHERE id = :id")
+    suspend fun markSyncJobAsFailed(id: String, timestamp: Long = System.currentTimeMillis())
 }

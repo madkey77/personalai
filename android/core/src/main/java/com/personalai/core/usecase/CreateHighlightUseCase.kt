@@ -23,11 +23,11 @@ class CreateHighlightUseCase @Inject constructor(
             val highlight = HighlightEntity(
                 id = highlightId,
                 sessionId = sessionId,
-                text = text,
-                startTime = startTime,
-                endTime = endTime,
+                startTime = startTime.toInt(),
+                endTime = endTime.toInt(),
+                note = "",
                 category = category,
-                userMarked = userMarked,
+                text = text,
                 createdAt = currentTime,
                 updatedAt = currentTime
             )

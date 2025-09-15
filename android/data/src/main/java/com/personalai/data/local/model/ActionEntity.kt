@@ -23,5 +23,7 @@ data class ActionEntity(
     val payload: String, // JSON string
     val status: String, // e.g., "pending", "success", "failure"
     val createdAt: Long,
+    val priority: Int,
+    val dueDate: Long,
     val updatedAt: Long
 )

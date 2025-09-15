@@ -5,7 +5,7 @@ plugins {
 
 android {
     namespace = "com.personalai.audio"
-    compileSdk = 33
+    compileSdk = 34
 
     defaultConfig {
         minSdk = 24
@@ -22,4 +22,10 @@ android {
 
 dependencies {
     implementation(project(":core"))
+
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2")
+    implementation("com.jakewharton.timber:timber:5.0.1")
+    implementation("javax.inject:javax.inject:1")
+    implementation("androidx.core:core-ktx:1.12.0")
+    implementation("androidx.appcompat:appcompat:1.6.1")
 }

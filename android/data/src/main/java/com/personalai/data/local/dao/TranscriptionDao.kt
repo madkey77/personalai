@@ -30,4 +30,7 @@ interface TranscriptionDao {
 
     @Query("DELETE FROM transcriptions WHERE sessionId = :sessionId")
     suspend fun deleteTranscriptionsBySessionId(sessionId: String)
+
+    @Query("SELECT * FROM transcriptions WHERE text LIKE '%' || :query || '%' ORDER BY createdAt DESC")
+    fun searchTranscriptions(query: String): Flow<List<TranscriptionEntity>>
 }

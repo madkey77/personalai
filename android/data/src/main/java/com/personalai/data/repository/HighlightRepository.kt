@@ -3,6 +3,7 @@ package com.personalai.data.repository
 import com.personalai.data.local.dao.HighlightDao
 import com.personalai.data.local.model.HighlightEntity
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -47,6 +48,6 @@ class HighlightRepository @Inject constructor(
     }
 
     suspend fun searchHighlights(query: String): List<HighlightEntity> {
-        return highlightDao.searchHighlights("%$query%")
+        return highlightDao.searchHighlights(query).first()
     }
 }
